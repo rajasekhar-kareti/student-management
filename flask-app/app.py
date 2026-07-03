@@ -44,17 +44,17 @@ def add_student():
         name = request.form["name"]
         email = request.form["email"]
         course = request.form["course"]
-
+        specification = request.form["specification"]
         conn = get_connection()
 
         cursor = conn.cursor()
 
         cursor.execute(
             """
-            insert into students(name,email,course)
-            values(%s,%s,%s)
+            insert into students(name,email,course,specification)
+            values(%s,%s,%s,%s)
             """,
-            (name,email,course)
+            (name,email,course,specification)
         )
 
         conn.commit()
@@ -78,15 +78,16 @@ def edit_student(id):
         name = request.form["name"]
         email = request.form["email"]
         course = request.form["course"]
+        specification = request.form["specification"]
 
         cursor.execute(
-            """
-            update students
-            set name=%s,email=%s,course=%s
-            where id=%s
-            """,
-            (name,email,course,id)
-        )
+        """
+        update students
+        set name=%s,email=%s,course=%s, specification=%s
+        where id=%s
+        """,
+        (name, email, course, specification, id)
+    )
 
         conn.commit()
 
